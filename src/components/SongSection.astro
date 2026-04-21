@@ -1,0 +1,49 @@
+---
+---
+
+<section class="relative overflow-hidden text-white pt-32 space-y-6 p-6 rounded-xl">
+  <div class="absolute top-0 left-0 w-full h-full -z-10 bg-neutral-900">
+    <img class="w-full h-full object-cover opacity-20 transition-all" id="image">
+  </div>
+  
+  <div>
+    <p class="text-sm opacity-70" id="album"></p>
+    <h2 class="text-lg font-semibold" id="title"></h2>
+  </div>
+  <div>
+    <button class="px-6 py-3 bg-blue-900 rounded-full" id="play">Play Now</button>
+  </div>
+  <audio src="" id="audio" autoplay></audio>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lastPlayedSong = localStorage.getItem('lastPlayedSong');
+    if (lastPlayedSong) {
+      const song = JSON.parse(lastPlayedSong);
+      const event = new CustomEvent('play-song', { detail: song });
+      document.dispatchEvent(event);
+    }
+  });
+
+  document.addEventListener('play-song', (event) => {
+      document.getElementById('album')
+        .textContent = event.detail.album.title;
+      document.getElementById('title')
+        .textContent = event.detail.title;
+      document.getElementById('image')
+        .src = event.detail.album.image.url;
+
+      document.getElementById('audio')
+        .src = event.detail.audio.url;
+  });
+
+  document.getElementById('play').addEventListener('click', () => {
+    const audio = document.getElementById('audio');
+    if (audio.paused) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  });
+</script>

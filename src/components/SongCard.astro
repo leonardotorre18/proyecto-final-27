@@ -1,0 +1,26 @@
+---
+const song = Astro.props.song;
+---
+
+<div class="cursor-pointer" id={'song-' + song._id }>
+  <div class="flex items-center gap-4">
+    <div class="w-12 h-12">
+      <img src={song.album.image.url} alt={song.album.title} class="w-full h-auto object-cover rounded-lg" />
+    </div>
+    <div>
+      <h3>{song.title}</h3>
+      <p>{ song.author.name }</p>
+    </div>
+  </div>
+
+</div>
+
+<script define:vars={{ song }}>
+
+  document.getElementById('song-' + song._id)?.addEventListener('click', () => {
+    const event = new CustomEvent('play-song', { detail: song });
+    document.dispatchEvent(event);
+
+    localStorage.setItem('lastPlayedSong', JSON.stringify(song));
+  });
+</script>
